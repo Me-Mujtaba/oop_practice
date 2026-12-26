@@ -1,0 +1,56 @@
+#include<iostream>
+#include<string>
+
+using namespace std;
+
+class Bnk_Acc{
+    private:
+        string Acc_Name;
+        string Acc_Num;
+        double balance;
+    protected:
+        double depositt;
+        double withdrw;
+    public:
+
+    void deposit(){
+        cout << "Enter amount to deposit: ";
+        cin >> depositt;
+        balance += depositt;
+        cout<<"Amount Deposited Successfully!" << endl;
+    }
+
+    void withdraw(){
+        cout << "Enter amount to withdraw: ";
+        cin >> withdrw;
+        if (withdrw <= balance){
+            balance -= withdrw;
+            cout << "Amount Withdrawn Successfully!" << endl;
+        }
+        else{
+            cout << "Insufficient Balance!" << endl;
+        }
+    }
+
+    void display(){
+        cout<< "Account Name: " << Acc_Name << endl;
+        cout<< "Account Number: " << Acc_Num << endl;
+        cout<< "Your Current Balance is: " << balance << endl;
+    }
+
+    Bnk_Acc(string name, string num, double bal){
+        Acc_Name = name;
+        Acc_Num = num;
+        balance = bal;
+    }
+
+    ~Bnk_Acc(){
+    }
+};
+
+int main(){
+    Bnk_Acc A1("Mujtaba", "BSSE51S26S044", 1000);
+    A1.deposit();
+    A1.withdraw();
+    A1.display();
+}
