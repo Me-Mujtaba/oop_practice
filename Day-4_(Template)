@@ -1,0 +1,20 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+template <class T>
+class Box {
+public:
+    T a, b;
+    void compare() {
+        if (a == b) cout << "Equal" << endl;
+        else cout << "Larger: " << (a > b ? a : b) << endl;
+    }
+};
+
+int main() {
+    Box<int> x = {10, 20};
+    Box<string> y = {"cat", "cat"};
+    x.compare();
+    y.compare();
+}
